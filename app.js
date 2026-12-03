@@ -37,7 +37,7 @@ const T = {
     'ct.op':'Pakalpojuma sniedzējs','ct.reg':'Reģ. Nr.','ct.vat':'PVN Nr.','ct.addr':'Adrese','ct.mail':'E-pasts',
     'ft.op':'IK AMR pakalpojums','ft.privacy':'Privātuma politika','ft.terms':'Noteikumi un atmaksa','ft.delete':'Dzēst manus datus',
     'ok.partner':'Paldies! Pieteikums saņemts, sazināsimies tuvāko darba dienu laikā.','ok.notify':'Paldies! Paziņosim, kad lietotne būs pieejama.',
-    'err.req':'Lūdzu, aizpildiet obligātos laukus un atzīmējiet piekrišanu.','err.send':'Neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet uz info@afatransfer.lv.'
+    'err.req':'Lūdzu, aizpildiet obligātos laukus un atzīmējiet piekrišanu.','err.send':'Neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet uz info@getelegia.com.'
   },
   ru: {
     'nav.how':'Как это работает','nav.services':'Услуги','nav.partners':'Партнёрам','nav.contact':'Контакты',
@@ -72,11 +72,11 @@ const T = {
     'ct.op':'Оператор','ct.reg':'Рег. №','ct.vat':'НДС №','ct.addr':'Адрес','ct.mail':'E-mail',
     'ft.op':'сервис IK AMR','ft.privacy':'Политика конфиденциальности','ft.terms':'Условия и возвраты','ft.delete':'Удалить мои данные',
     'ok.partner':'Спасибо! Заявка получена, мы свяжемся с вами в ближайшие рабочие дни.','ok.notify':'Спасибо! Сообщим, когда приложение станет доступно.',
-    'err.req':'Пожалуйста, заполните обязательные поля и отметьте согласие.','err.send':'Не удалось отправить. Попробуйте ещё раз или напишите на info@afatransfer.lv.'
+    'err.req':'Пожалуйста, заполните обязательные поля и отметьте согласие.','err.send':'Не удалось отправить. Попробуйте ещё раз или напишите на info@getelegia.com.'
   },
   en: {
     'ok.partner':'Thank you! We have your application and will be in touch within a few working days.','ok.notify':'Thank you! We will let you know when the app is available.',
-    'err.req':'Please fill in the required fields and tick the consent box.','err.send':'Could not send. Please try again or write to info@afatransfer.lv.'
+    'err.req':'Please fill in the required fields and tick the consent box.','err.send':'Could not send. Please try again or write to info@getelegia.com.'
   }
 };
 
