@@ -117,3 +117,20 @@ footer nav{display:flex;gap:22px}
 .btn{white-space:nowrap}
 .promise h3{margin-top:12px}
 #notify input[type=email]{flex:1;min-width:0}
+.langs a{color:var(--muted);font:600 12px var(--sans);letter-spacing:.1em;padding:6px 8px;border-radius:6px;border:1px solid transparent}
+.langs a.on{color:var(--gold-l);border-color:var(--line)}
+/* FAQ + guides */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font:400 21px/1.35 var(--serif);color:#fff;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--gold);font-family:var(--sans)}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin-top:10px;color:#BDB6A8}
+.guide-link{display:inline-flex;margin-top:22px}
+.legal ol{padding-left:22px}
+.legal ol li{margin-bottom:12px}
+.legal .note{border:1px solid var(--line);border-radius:12px;padding:16px 18px;color:#BDB6A8;font-size:14px;margin:28px 0}
+.legal .cta-box{background:var(--ink2);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:40px}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:6px}
+.crumbs a{color:var(--muted)}

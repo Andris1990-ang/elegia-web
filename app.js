@@ -111,15 +111,28 @@ function apply(l) {
   const u = new URL(location); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
 }
 
+// Pages generated per language (index, lv, ru, guides) carry hreflang links:
+// there the switcher links to the other page; legal pages switch in place.
+const STATIC = document.documentElement.dataset.static === '1';
+const alts = {};
+document.querySelectorAll('link[rel=alternate][hreflang]').forEach(l => { if (LANGS.includes(l.hreflang)) alts[l.hreflang] = l.href; });
 const box = document.querySelector('.langs');
-if (box) box.innerHTML = LANGS.map(l => `<button data-l="${l}">${l.toUpperCase()}</button>`).join('');
-box && box.addEventListener('click', e => { if (e.target.dataset.l) apply(e.target.dataset.l); });
 
-let start = new URLSearchParams(location.search).get('lang');
-if (!start) { try { start = localStorage.getItem('elegia_lang'); } catch (e) {} }
-if (!start) { const n = (navigator.language || 'en').slice(0, 2); start = n === 'lv' ? 'lv' : n === 'ru' ? 'ru' : 'en'; }
-apply(start);
-document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(a => a.addEventListener('click', () => {
+if (STATIC) {
+  lang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
+  if (box) box.innerHTML = LANGS.map(l => alts[l]
+    ? `<a class="${l === lang ? 'on' : ''}" href="${alts[l]}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>` : '').join('');
+  try { localStorage.setItem('elegia_lang', lang); } catch (e) {}
+} else {
+  if (box) box.innerHTML = LANGS.map(l => `<button data-l="${l}">${l.toUpperCase()}</button>`).join('');
+  box && box.addEventListener('click', e => { if (e.target.dataset.l) apply(e.target.dataset.l); });
+  let start = new URLSearchParams(location.search).get('lang');
+  if (!start) { try { start = localStorage.getItem('elegia_lang'); } catch (e) {} }
+  if (!start) { const n = (navigator.language || 'en').slice(0, 2); start = n === 'lv' ? 'lv' : n === 'ru' ? 'ru' : 'en'; }
+  apply(start);
+}
+// Legal pages open in the visitor's language.
+document.querySelectorAll('a[href^="privacy.html"],a[href^="terms.html"]').forEach(a => a.addEventListener('click', () => {
   const u = new URL(a.href, location); u.searchParams.set('lang', lang); a.href = u.pathname.split('/').pop() + u.search + u.hash;
 }));
 const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
